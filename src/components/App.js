@@ -1,40 +1,27 @@
 import React, { useState } from "react";
-import Question from "./Question";
-import quiz from "../data/quiz";
+import Question from "./components/Question";
+
+const testQuestion = {
+  id: 1,
+  prompt: "lorem testum",
+  answers: ["choice 1", "choice 2", "choice 3", "choice 4"],
+  correctIndex: 0
+};
 
 function App() {
-  const [questions, setQuestions] = useState(quiz);
-  const [currentQuestionId, setCurrentQuestion] = useState(1);
-  const [score, setScore] = useState(0);
-  const currentQuestion = questions.find((q) => q.id === currentQuestionId);
+  const [answeredCorrectly, setAnsweredCorrectly] = useState(null);
 
-  function handleQuestionAnswered(correct) {
-    if (currentQuestionId < questions.length) {
-      setCurrentQuestion((currentQuestionId) => currentQuestionId + 1);
-    } else {
-      setCurrentQuestion(null);
-    }
-    if (correct) {
-      setScore((score) => score + 1);
-    }
+  function handleAnswered(isCorrect) {
+    // for example, isCorrect will be false when time runs out
+    setAnsweredCorrectly(isCorrect);
+    // maybe load next question, etc.
   }
 
   return (
-    <main>
-      <section>
-        {currentQuestion ? (
-          <Question
-            question={currentQuestion}
-            onAnswered={handleQuestionAnswered}
-          />
-        ) : (
-          <>
-            <h1>Game Over</h1>
-            <h2>Total Correct: {score}</h2>
-          </>
-        )}
-      </section>
-    </main>
+    <div className="App">
+      <Question question={testQuestion} onAnswered={handleAnswered} />
+      {answeredCorrectly === false && <p>Time is up!</p>}
+    </div>
   );
 }
 

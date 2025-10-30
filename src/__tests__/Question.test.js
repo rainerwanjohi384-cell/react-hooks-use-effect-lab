@@ -21,7 +21,6 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-// const onChange = jest.fn();
 test("creates an interval with setTimeout", () => {
   jest.spyOn(global, 'setTimeout');
   render(<Question question={testQuestion} onAnswered={noop} />);
@@ -31,14 +30,17 @@ test("creates an interval with setTimeout", () => {
 test("decrements the timer by 1 every second", () => {
   render(<Question question={testQuestion} onAnswered={noop} />);
   expect(screen.queryByText(/10 seconds remaining/)).toBeInTheDocument();
+
   act(() => {
     jest.advanceTimersByTime(1000);
   });
   expect(screen.queryByText(/9 seconds remaining/)).toBeInTheDocument();
+
   act(() => {
     jest.advanceTimersByTime(1000);
   });
   expect(screen.queryByText(/8 seconds remaining/)).toBeInTheDocument();
+
   act(() => {
     jest.advanceTimersByTime(1000);
   });
@@ -48,6 +50,7 @@ test("decrements the timer by 1 every second", () => {
 test("calls onAnswered after 10 seconds", () => {
   const onAnswered = jest.fn();
   render(<Question question={testQuestion} onAnswered={onAnswered} />);
+
   act(() => {
     jest.advanceTimersByTime(11000);
   });
